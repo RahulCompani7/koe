@@ -1,35 +1,84 @@
-import Waveform from "./Waveform";
+import Wordmark from "./Wordmark";
+import { WRAP } from "./tokens";
 
 export default function Footer() {
   return (
-    <footer className="relative bg-sumi py-14 dark:bg-yoru">
-      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-6 sm:flex-row sm:items-center sm:px-8">
-        <div>
-          <div className="flex items-center gap-1 font-display text-lg font-semibold text-washi">
-            <span>k</span>
-            <span className="relative -mx-0.5 flex h-5 w-5 items-center justify-center rounded-full border border-sango/40">
-              <Waveform size="sm" className="!h-2.5" animated={false} />
-            </span>
-            <span>e</span>
-          </div>
-          <p className="mt-2 font-body text-sm text-washi/50">
-            The voice behind the order.
-          </p>
+    <footer
+      style={{
+        background: "#14213D",
+        borderTop: "1px solid rgba(255,248,240,.1)",
+      }}
+    >
+      <div
+        style={{
+          ...WRAP,
+          padding: "56px 28px",
+          display: "flex",
+          alignItems: "center",
+          gap: 40,
+          flexWrap: "wrap",
+        }}
+      >
+        <Wordmark size={22} color="#FFF8F0" accent="#F4623A" />
+
+        <div style={{ fontSize: 16, color: "rgba(255,248,240,.6)" }}>
+          The voice behind the order
         </div>
 
-        <a
-          href="mailto:rahulcompani7@gmail.com"
-          className="font-body text-sm text-washi/70 transition-colors hover:text-washi"
+        <div
+          style={{
+            display: "flex",
+            gap: 24,
+            marginLeft: "auto",
+            alignItems: "center",
+            fontFamily: "var(--f-mono)",
+            fontSize: 13,
+            letterSpacing: ".05em",
+          }}
         >
-          rahulcompani7@gmail.com
-        </a>
-      </div>
-
-      <div className="mx-auto mt-10 flex max-w-6xl items-center justify-between px-6 sm:px-8">
-        <p className="font-data text-xs text-washi/30">© {new Date().getFullYear()} Koe</p>
-        <span className="flex h-6 w-6 items-center justify-center rounded-full border border-sango/50 font-data text-[10px] text-sango">
-          声
-        </span>
+          <a
+            href="mailto:rahulcompani7@gmail.com"
+            style={{ color: "rgba(255,248,240,.75)" }}
+          >
+            rahulcompani7@gmail.com
+          </a>
+          <a
+            href="https://github.com/RahulCompani7"
+            style={{ color: "rgba(255,248,240,.75)" }}
+          >
+            GitHub
+          </a>
+          <a
+            href="https://linkedin.com/in/rahul-compani"
+            style={{ color: "rgba(255,248,240,.75)" }}
+          >
+            LinkedIn
+          </a>
+          <div
+            style={{
+              width: 44,
+              height: 44,
+              borderRadius: "50%",
+              border: "1.5px solid #F4623A",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 2,
+            }}
+          >
+            {[8, 14, 8].map((h, i) => (
+              <i
+                key={i}
+                style={{
+                  width: 2.5,
+                  height: h,
+                  borderRadius: 2,
+                  background: "#F4623A",
+                }}
+              />
+            ))}
+          </div>
+        </div>
       </div>
     </footer>
   );
