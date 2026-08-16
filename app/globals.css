@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --sumi: #14213d;
+  --sango: #f4623a;
+  --washi: #fff8f0;
+  --kinari: #f4f0e6;
+  --nezumi: #6b6963;
+  --matcha: #1d9e75;
+  --yoru: #0a0e1a;
+
+  --bg: var(--washi);
+  --fg: var(--sumi);
+  --surface: var(--kinari);
+}
+
+.dark {
+  --bg: var(--yoru);
+  --fg: var(--washi);
+  --surface: #131a2c;
+}
+
+@theme inline {
+  --color-sumi: var(--sumi);
+  --color-sango: var(--sango);
+  --color-washi: var(--washi);
+  --color-kinari: var(--kinari);
+  --color-nezumi: var(--nezumi);
+  --color-matcha: var(--matcha);
+  --color-yoru: var(--yoru);
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-surface: var(--surface);
+
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-inter);
+  --font-data: var(--font-plex-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+  background: var(--sango);
+  color: var(--washi);
+}
+
+@keyframes koe-wave {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes koe-stamp {
+  0% {
+    opacity: 0;
+    transform: rotate(-26deg) scale(1.9);
+  }
+  60% {
+    opacity: 1;
+    transform: rotate(-9deg) scale(0.93);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-9deg) scale(1);
+  }
+}
